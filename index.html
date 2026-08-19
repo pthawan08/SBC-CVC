@@ -218,7 +218,6 @@
   </div>
 
   <script>
-    // ⚠️ นำ URL จาก Google Apps Script มาใส่ในเครื่องหมายคำพูดด้านล่างนี้ ⚠️
     const scriptURL = 'https://script.google.com/macros/s/AKfycbz7Kl_Fe6THMdQZ3htRkEpGCSWNcqP9ZI__A57EZGR2R006iTP-oYd6fQhWoN2XuKUDKA/exec'; 
     const form = document.forms['registrationForm'];
 
@@ -247,7 +246,12 @@
       btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> กำลังบันทึกข้อมูล...';
       msgDiv.style.display = 'none';
 
-      fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+      // สังเกตตรงนี้ครับ มีการเพิ่ม mode: 'no-cors' เพื่อทะลุการบล็อกของ Browser
+      fetch(scriptURL, { 
+        method: 'POST', 
+        body: new FormData(form),
+        mode: 'no-cors' 
+      })
         .then(response => {
           form.reset();
           toggleSubjects();
