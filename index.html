@@ -19,21 +19,32 @@
         <h2 class="header-title">หลักสูตรชั้นเตรียมผู้รับใช้</h2>
         
         <form id="registrationForm">
-          <!-- ข้อมูลส่วนตัว (เหมือนเดิม) -->
+          <!-- ข้อมูลส่วนตัว -->
           <div class="mb-3">
             <label class="form-label">ชื่อ - นามสกุล</label>
             <input type="text" class="form-control" name="fullName" required>
           </div>
+          
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">คริสตจักร</label>
               <input type="text" class="form-control" name="church" required>
             </div>
+            
+            <!-- แก้ไข: ช่อง "ภาค" เปลี่ยนเป็น Dropdown -->
             <div class="col-md-6 mb-3">
               <label class="form-label">ภาค</label>
-              <input type="text" class="form-control" name="region" required>
+              <select class="form-select" name="region" required>
+                <option value="" selected disabled>เลือกภาค...</option>
+                <option value="ภาคพันธกิจที่ 1 (ศจ.อำนวย)">ภาคพันธกิจที่ 1 (ศจ.อำนวย)</option>
+                <option value="ภาคพันธกิจที่ 2 (ศจ.มีชัย)">ภาคพันธกิจที่ 2 (ศจ.มีชัย)</option>
+                <option value="ภาคพันธกิจที่ 3 (ศจ.ดร.ยศไกร)">ภาคพันธกิจที่ 3 (ศจ.ดร.ยศไกร)</option>
+                <option value="ภาคพันธกิจที่ 4 (ศจ.วันชัย)">ภาคพันธกิจที่ 4 (ศจ.วันชัย)</option>
+                <option value="ภาคพันธกิจที่ 5 (ศจ.สิทธิชัย)">ภาคพันธกิจที่ 5 (ศจ.สิทธิชัย)</option>
+              </select>
             </div>
           </div>
+
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">เบอร์โทรศัพท์</label>
@@ -48,23 +59,27 @@
               </select>
             </div>
           </div>
+          
           <div class="mb-3">
             <label class="form-label">ที่อยู่</label>
             <textarea class="form-control" name="address" rows="2" required></textarea>
           </div>
+          
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">อายุความเชื่อ (ปี/เดือน)</label>
               <input type="text" class="form-control" name="faithAge" required>
             </div>
+            
+            <!-- แก้ไข: อัปเดตตัวเลือก "สถานภาพฝ่ายวิญญาณ" -->
             <div class="col-md-6 mb-3">
               <label class="form-label">สถานภาพฝ่ายวิญญาณ</label>
               <select class="form-select" name="spiritualStatus" required>
                 <option value="" selected disabled>เลือก...</option>
-                <option value="ผู้เชื่อใหม่">ผู้เชื่อใหม่</option>
-                <option value="สมาชิกทั่วไป">สมาชิกทั่วไป</option>
-                <option value="ผู้นำเซลล์/พี่เลี้ยง">ผู้นำเซลล์/พี่เลี้ยง</option>
-                <option value="มัคนายก/ผู้รับใช้เต็มเวลา">มัคนายก/ผู้รับใช้เต็มเวลา</option>
+                <option value="สมาชิก">สมาชิก</option>
+                <option value="พี่เลี้ยง">พี่เลี้ยง</option>
+                <option value="หัวหน้าเซลล์">หัวหน้าเซลล์</option>
+                <option value="หัวหน้าหน่วย">หัวหน้าหน่วย</option>
               </select>
             </div>
           </div>
@@ -110,7 +125,7 @@
 
   <script>
     // ⚠️ นำ URL จาก Google Apps Script มาใส่ในเครื่องหมายคำพูดด้านล่างนี้ ⚠️
-    const scriptURL = 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL'; 
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbz7Kl_Fe6THMdQZ3htRkEpGCSWNcqP9ZI__A57EZGR2R006iTP-oYd6fQhWoN2XuKUDKA/exec'; 
     const form = document.forms['registrationForm'];
 
     function toggleSubjects() {
@@ -138,7 +153,6 @@
       btn.innerHTML = 'กำลังบันทึกข้อมูล...';
       msgDiv.style.display = 'none';
 
-      // ใช้ Fetch API เพื่อส่งข้อมูลเข้า Google Sheets แบบเบื้องหลัง
       fetch(scriptURL, { method: 'POST', body: new FormData(form) })
         .then(response => {
           form.reset();
