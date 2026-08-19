@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบสมัครเรียนพระคัมภีร์</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f7f6; padding-top: 30px; padding-bottom: 50px; }
+    .form-container { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .header-title { color: #0d47a1; font-weight: bold; text-align: center; margin-bottom: 25px; }
+    #subject-selection { display: none; background-color: #e9ecef; padding: 15px; border-radius: 8px; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6 form-container">
+        <h2 class="header-title">หลักสูตรชั้นเตรียมผู้รับใช้</h2>
+        
+        <form id="registrationForm">
+          <!-- ข้อมูลส่วนตัว (เหมือนเดิม) -->
+          <div class="mb-3">
+            <label class="form-label">ชื่อ - นามสกุล</label>
+            <input type="text" class="form-control" name="fullName" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">คริสตจักร</label>
+              <input type="text" class="form-control" name="church" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">ภาค</label>
+              <input type="text" class="form-control" name="region" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">เบอร์โทรศัพท์</label>
+              <input type="tel" class="form-control" name="phone" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">เพศ</label>
+              <select class="form-select" name="gender" required>
+                <option value="" selected disabled>เลือกเพศ...</option>
+                <option value="ชาย">ชาย</option>
+                <option value="หญิง">หญิง</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">ที่อยู่</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">อายุความเชื่อ (ปี/เดือน)</label>
+              <input type="text" class="form-control" name="faithAge" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">สถานภาพฝ่ายวิญญาณ</label>
+              <select class="form-select" name="spiritualStatus" required>
+                <option value="" selected disabled>เลือก...</option>
+                <option value="ผู้เชื่อใหม่">ผู้เชื่อใหม่</option>
+                <option value="สมาชิกทั่วไป">สมาชิกทั่วไป</option>
+                <option value="ผู้นำเซลล์/พี่เลี้ยง">ผู้นำเซลล์/พี่เลี้ยง</option>
+                <option value="มัคนายก/ผู้รับใช้เต็มเวลา">มัคนายก/ผู้รับใช้เต็มเวลา</option>
+              </select>
+            </div>
+          </div>
+          <hr>
+          
+          <!-- รูปแบบการเรียน -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">รูปแบบการเรียน</label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="courseType" id="fullCourse" value="เรียนทั้งหลักสูตร" onchange="toggleSubjects()" required>
+              <label class="form-check-label" for="fullCourse">เรียนทั้งหลักสูตร</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="courseType" id="partialCourse" value="เรียนบางรายวิชา" onchange="toggleSubjects()">
+              <label class="form-check-label" for="partialCourse">เรียนแค่บางรายวิชา</label>
+            </div>
+          </div>
+
+          <!-- เลือกวิชา -->
+          <div id="subject-selection">
+            <label class="form-label fw-bold">เลือกรายวิชาที่ต้องการเรียน</label>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG001 รากฐานชีวิตคริสเตียน"> <label class="form-check-label">SG001 รากฐานชีวิตคริสเตียน</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG002 การศึกษาพระคัมภีร์"> <label class="form-check-label">SG002 การศึกษาพระคัมภีร์</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG003 หลักการประกาศพระกิตติคุณ"> <label class="form-check-label">SG003 หลักการประกาศพระกิตติคุณ</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG004 การนำกลุ่มเซลล์ และการนมัสการ"> <label class="form-check-label">SG004 การนำกลุ่มเซลล์ และการนมัสการ</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG005 การฟังเสียงพระเจ้า"> <label class="form-check-label">SG005 การฟังเสียงพระเจ้า</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG006 หลักการติดตามผล และการสร้างสาวก"> <label class="form-check-label">SG006 หลักการติดตามผล และการสร้างสาวก</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG007 ศาสนศาสตร์ศิษยาภิบาล"> <label class="form-check-label">SG007 ศาสนศาสตร์ศิษยาภิบาล</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG008 วิถีผู้นำ"> <label class="form-check-label">SG008 วิถีผู้นำ</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG009 การสอน และการเทศนา"> <label class="form-check-label">SG009 การสอน และการเทศนา</label></div>
+            <div class="form-check"><input class="form-check-input subject-checkbox" type="checkbox" name="subjects" value="SG010 การบุกเบิก ตั้งคริสตจักรใหม่"> <label class="form-check-label">SG010 การบุกเบิก ตั้งคริสตจักรใหม่</label></div>
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">ลงทะเบียน</button>
+          </div>
+          
+          <div id="message" class="mt-3 text-center" style="display: none;"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ⚠️ นำ URL จาก Google Apps Script มาใส่ในเครื่องหมายคำพูดด้านล่างนี้ ⚠️
+    const scriptURL = 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL'; 
+    const form = document.forms['registrationForm'];
+
+    function toggleSubjects() {
+      const isPartial = document.getElementById('partialCourse').checked;
+      const subjectDiv = document.getElementById('subject-selection');
+      subjectDiv.style.display = isPartial ? 'block' : 'none';
+      if (!isPartial) {
+        document.querySelectorAll('.subject-checkbox').forEach(cb => cb.checked = false);
+      }
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      
+      const isPartial = document.getElementById('partialCourse').checked;
+      if (isPartial && document.querySelectorAll('.subject-checkbox:checked').length === 0) {
+        alert('กรุณาเลือกอย่างน้อย 1 รายวิชาครับ');
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      const msgDiv = document.getElementById('message');
+      
+      btn.disabled = true;
+      btn.innerHTML = 'กำลังบันทึกข้อมูล...';
+      msgDiv.style.display = 'none';
+
+      // ใช้ Fetch API เพื่อส่งข้อมูลเข้า Google Sheets แบบเบื้องหลัง
+      fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+        .then(response => {
+          form.reset();
+          toggleSubjects();
+          msgDiv.className = 'alert alert-success mt-3 text-center';
+          msgDiv.innerHTML = 'บันทึกข้อมูลสำเร็จ! ขอบคุณสำหรับการสมัครเรียนครับ';
+          msgDiv.style.display = 'block';
+          btn.disabled = false;
+          btn.innerHTML = 'ลงทะเบียน';
+        })
+        .catch(error => {
+          msgDiv.className = 'alert alert-danger mt-3 text-center';
+          msgDiv.innerHTML = 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง';
+          msgDiv.style.display = 'block';
+          btn.disabled = false;
+          btn.innerHTML = 'ลงทะเบียน';
+          console.error('Error!', error.message);
+        });
+    });
+  </script>
+</body>
+</html>
