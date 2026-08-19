@@ -14,25 +14,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ตั้งค่าฟอนต์หลักและพื้นหลัง */
     body { 
       font-family: 'Prompt', sans-serif; 
-      background: linear-gradient(135deg, #e0f2f1 0%, #bbdefb 100%); /* ไล่สีพื้นหลัง ฟ้า-เขียวอ่อน */
+      background: linear-gradient(135deg, #e0f2f1 0%, #bbdefb 100%); 
       min-height: 100vh;
       padding-top: 40px; 
       padding-bottom: 60px; 
     }
     
-    /* กล่องฟอร์ม */
     .form-container { 
       background: #ffffff; 
       padding: 40px 30px; 
       border-radius: 16px; 
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* เงากล่อง */
-      border-top: 6px solid #0d47a1; /* เส้นขอบด้านบนสีน้ำเงินเข้ม */
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+      border-top: 6px solid #0d47a1; 
     }
     
-    /* หัวข้อฟอร์ม */
     .header-title { 
       color: #0d47a1; 
       font-weight: 700; 
@@ -41,14 +38,12 @@
       text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
     }
     
-    /* ป้ายกำกับ (Label) */
     .form-label {
       font-weight: 500;
       color: #333333;
       margin-bottom: 0.4rem;
     }
     
-    /* ช่องกรอกข้อมูล */
     .form-control, .form-select {
       border-radius: 8px;
       border: 1px solid #ced4da;
@@ -56,13 +51,11 @@
       transition: all 0.3s ease;
     }
     
-    /* เอฟเฟกต์ตอนคลิกช่องกรอกข้อมูล */
     .form-control:focus, .form-select:focus {
       border-color: #1976d2;
       box-shadow: 0 0 0 0.25rem rgba(25, 118, 210, 0.15);
     }
     
-    /* กล่องเลือกวิชาเรียน */
     #subject-selection { 
       display: none; 
       background-color: #f4f7f6; 
@@ -72,7 +65,6 @@
       margin-top: 15px; 
     }
 
-    /* Checkbox & Radio */
     .form-check-input:checked {
       background-color: #0d47a1;
       border-color: #0d47a1;
@@ -82,7 +74,6 @@
       color: #4a5568;
     }
     
-    /* ปุ่ม Submit */
     .btn-primary {
       background: linear-gradient(45deg, #1976d2, #0d47a1);
       border: none;
@@ -94,7 +85,6 @@
       transition: all 0.3s ease;
     }
     
-    /* เอฟเฟกต์ปุ่มตอนเอาเมาส์ชี้ */
     .btn-primary:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 15px rgba(13, 71, 161, 0.3);
@@ -218,6 +208,7 @@
   </div>
 
   <script>
+    // URL ที่ตั้งไว้ให้แล้ว
     const scriptURL = 'https://script.google.com/macros/s/AKfycbz7Kl_Fe6THMdQZ3htRkEpGCSWNcqP9ZI__A57EZGR2R006iTP-oYd6fQhWoN2XuKUDKA/exec'; 
     const form = document.forms['registrationForm'];
 
@@ -246,10 +237,16 @@
       btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> กำลังบันทึกข้อมูล...';
       msgDiv.style.display = 'none';
 
-      // สังเกตตรงนี้ครับ มีการเพิ่ม mode: 'no-cors' เพื่อทะลุการบล็อกของ Browser
+      // กระบวนการแพ็คข้อมูลส่งให้ Google อ่านง่ายที่สุด
+      const formData = new FormData(form);
+      const data = new URLSearchParams();
+      for (const pair of formData) {
+          data.append(pair[0], pair[1]);
+      }
+
       fetch(scriptURL, { 
         method: 'POST', 
-        body: new FormData(form),
+        body: data,
         mode: 'no-cors' 
       })
         .then(response => {
@@ -260,8 +257,6 @@
           msgDiv.style.display = 'block';
           btn.disabled = false;
           btn.innerHTML = 'ยืนยันการลงทะเบียน';
-          
-          // เลื่อนหน้าจอขึ้นไปบนสุดเพื่อให้เห็นข้อความสำเร็จ
           window.scrollTo({ top: 0, behavior: 'smooth' });
         })
         .catch(error => {
